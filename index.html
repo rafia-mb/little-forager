@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Forager</title>
+<style>
+  :root { --cream:#fbf4e4; --card:#fffaf0; --ink:#5b4636; --accent:#e58f7b; --leaf:#4f7f52; --line:#e6d8bd; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--cream); color:var(--ink); font-family:"Trebuchet MS","Segoe UI",sans-serif; line-height:1.6; }
+  header { text-align:center; padding:56px 20px 28px; }
+  .tiles { display:flex; justify-content:center; gap:6px; margin-bottom:18px; }
+  .tiles span { width:22px; height:22px; border-radius:6px; border:1px solid rgba(0,0,0,.12); }
+  h1 { font-size:44px; margin:0; letter-spacing:.02em; }
+  .tag { margin:6px 0 0; font-size:18px; opacity:.8; }
+  main { max-width:820px; margin:0 auto; padding:0 20px 64px; }
+  section { background:var(--card); border:2px solid var(--line); border-radius:16px; padding:22px 26px; margin-bottom:22px; }
+  h2 { margin:0 0 10px; font-size:22px; color:var(--leaf); }
+  .video { position:relative; padding-top:56.25%; border-radius:12px; overflow:hidden; border:2px solid var(--line); background:#000; }
+  .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  ul { margin:6px 0 0; padding-left:22px; }
+  li { margin-bottom:4px; }
+  a { color:var(--accent); font-weight:bold; }
+  .swatch { display:inline-block; width:14px; height:14px; border-radius:4px; border:1px solid rgba(0,0,0,.2); vertical-align:-2px; margin-right:4px; }
+  footer { text-align:center; font-size:13px; opacity:.65; padding-bottom:40px; }
+  code { background:#f3e9d2; padding:1px 6px; border-radius:5px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="tiles">
+    <span style="background:#b7d7a8"></span><span style="background:#4f7f52"></span><span style="background:#8ec5e0"></span>
+    <span style="background:#e8d8b0"></span><span style="background:#f4b6c2"></span>
+  </div>
+  <h1>Little Forager</h1>
+  <p class="tag">A cozy top-down foraging game, built on a custom D + SDL engine with its own level editor.</p>
+</header>
+
+<main>
+  <section>
+    <h2>30-second progress video</h2>
+    <div class="video">
+      <iframe src="https://www.youtube.com/embed/ngL4Br4TOdM" title="Little Forager - 30-second progress video" allowfullscreen></iframe>
+    </div>
+    <p>Can't see the player? <a href="https://youtu.be/ngL4Br4TOdM">Watch it on YouTube</a>.
+       It shows the level editor first, then the game loading a level made in that editor.</p>
+  </section>
+
+  <section>
+    <h2>The game</h2>
+    <p>Wander the meadow, the woods, and the pond gathering berries and mushrooms, then head back to your cottage.
+       Be careful what you pick: some mushrooms are poisonous look-alikes
+       (<span class="swatch" style="background:#f0e1c8"></span>safe, <span class="swatch" style="background:#d6beD6"></span>poison).
+       Touch three and the level starts over.</p>
+    <ul>
+      <li>Three levels, each one its own scene</li>
+      <li>Lives and poison mushrooms for a little challenge</li>
+      <li>Move with WASD or the arrow keys; press R to reload the level from disk</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What's built so far</h2>
+    <ul>
+      <li><b>Engine (D + SDL):</b> game loop, game objects, scenes and a scene manager, wall collision, and a resource manager that caches level files</li>
+      <li><b>Data-driven levels:</b> levels are JSON files loaded at run time, so new levels need no recompiling</li>
+      <li><b>Level editor:</b> a browser-based tile painter that places the player, berries, mushrooms, poison mushrooms, and the cottage, and saves the JSON the engine reads</li>
+      <li><b>Hot reload:</b> save a level from the editor, press R in the game, and see the change right away</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Coming next</h2>
+    <ul>
+      <li>Wandering critters and a time limit</li>
+      <li>Scripted gameplay logic</li>
+      <li>Real art and animation in place of today's colored-block placeholders</li>
+      <li>Generated code documentation, an engine architecture diagram, and a post mortem</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Code</h2>
+    <p>Source, build instructions, and the editor live in the
+       <a href="https://github.com/Fall26BuildingGameEngines/finalproject-rafia-mb/tree/main/PSET/Engine">Engine folder on GitHub</a>.
+       To run it, install <code>ldc</code>, <code>dub</code>, and <code>sdl2</code>, then run
+       <code>dub run --compiler=ldc2</code> from <code>PSET/Engine</code>.</p>
+  </section>
+</main>
+<footer>Rafia Mobashira &middot; Building Game Engines, Fall 2026</footer>
+</body>
+</html>

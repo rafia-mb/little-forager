@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 590" font-family="Trebuchet MS, Segoe UI, sans-serif" role="img" aria-label="Little Forager engine architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b4636"/>
+    </marker>
+    <style>
+      .box { fill:#fffaf0; stroke:#c9b48c; stroke-width:2; }
+      .data { fill:#f3e8cf; stroke:#c9b48c; stroke-width:2; }
+      .eng { fill:#fbf4e4; stroke:#4f7f52; stroke-width:3; }
+      .sdl { fill:#e6efe0; stroke:#4f7f52; stroke-width:2; }
+      .t { fill:#5b4636; font-size:15px; font-weight:bold; }
+      .s { fill:#5b4636; font-size:12.5px; }
+      .h { fill:#4f7f52; font-size:17px; font-weight:bold; }
+      .line { stroke:#5b4636; stroke-width:2; fill:none; marker-end:url(#arrow); }
+    </style>
+  </defs>
+  <rect width="820" height="590" fill="#fbf4e4"/>
+
+  <rect class="box" x="20" y="20" width="220" height="74" rx="10"/>
+  <text class="t" x="34" y="46">Level Editor</text>
+  <text class="s" x="34" y="66">a web page: paint tiles,</text>
+  <text class="s" x="34" y="82">save a level as JSON</text>
+
+  <rect class="data" x="290" y="20" width="510" height="74" rx="10"/>
+  <text class="t" x="304" y="46">Game data (plain files)</text>
+  <text class="s" x="304" y="66">game.json · level1-3.json · BMP pictures · music + sounds</text>
+  <text class="s" x="304" y="82">scripts/rules.d (the gameplay rules)</text>
+  <path class="line" d="M240,57 L288,57"/>
+
+  <rect class="eng" x="20" y="130" width="780" height="345" rx="14"/>
+  <text class="h" x="36" y="154">Engine (written in D)</text>
+  <path class="line" d="M545,94 L545,128"/>
+  <text class="s" x="556" y="116">read when the game runs</text>
+
+  <rect class="box" x="40" y="168" width="740" height="52" rx="8"/>
+  <text class="t" x="54" y="190">app.d: the game loop</text>
+  <text class="s" x="54" y="208">every frame: read keys, update the scene, draw the scene</text>
+
+  <rect class="box" x="40" y="246" width="150" height="82" rx="8"/>
+  <text class="t" x="52" y="270">config.d</text>
+  <text class="s" x="52" y="290">reads game.json:</text>
+  <text class="s" x="52" y="306">levels, music, rules</text>
+
+  <rect class="box" x="205" y="246" width="175" height="82" rx="8"/>
+  <text class="t" x="217" y="270">Resource managers</text>
+  <text class="s" x="217" y="290">levels and pictures are</text>
+  <text class="s" x="217" y="306">loaded once and reused</text>
+
+  <rect class="box" x="395" y="246" width="175" height="82" rx="8"/>
+  <text class="t" x="407" y="270">Scene manager</text>
+  <text class="s" x="407" y="290">one Scene per level,</text>
+  <text class="s" x="407" y="306">moves to the next level</text>
+
+  <rect class="box" x="585" y="246" width="195" height="82" rx="8"/>
+  <text class="t" x="597" y="270">ScriptHost (script.d)</text>
+  <text class="s" x="597" y="290">compiles rules.d with ldc2</text>
+  <text class="s" x="597" y="306">and loads it live (R key)</text>
+
+  <rect class="box" x="40" y="354" width="230" height="96" rx="8"/>
+  <text class="t" x="52" y="378">Game objects</text>
+  <text class="s" x="52" y="398">GameObject base class</text>
+  <text class="s" x="52" y="414">Player, Collectible, Home</text>
+  <text class="s" x="52" y="430">(each object has a sprite)</text>
+
+  <rect class="box" x="285" y="354" width="250" height="96" rx="8"/>
+  <text class="t" x="297" y="378">Drawing</text>
+  <text class="s" x="297" y="398">render: tiles and objects</text>
+  <text class="s" x="297" y="414">camera: what part you see</text>
+  <text class="s" x="297" y="430">hud + screens: hearts, card, title</text>
+
+  <rect class="box" x="550" y="354" width="230" height="96" rx="8"/>
+  <text class="t" x="562" y="378">Audio</text>
+  <text class="s" x="562" y="398">music and sound effects</text>
+  <text class="s" x="562" y="414">M mutes the sound</text>
+
+  <path class="line" d="M115,220 L115,244"/>
+  <path class="line" d="M292,220 L292,244"/>
+  <path class="line" d="M482,220 L482,244"/>
+  <path class="line" d="M682,220 L682,244"/>
+  <path class="line" d="M482,328 L482,352"/>
+
+  <rect class="sdl" x="20" y="515" width="780" height="58" rx="10"/>
+  <text class="t" x="36" y="540">SDL2 and SDL_mixer (outside library)</text>
+  <text class="s" x="36" y="560">opens the window, draws pictures, reads the keyboard, plays sound</text>
+  <path class="line" d="M410,475 L410,513"/>
+</svg>

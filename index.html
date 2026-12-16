@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Little Forager</title>
 <style>
-  :root { --cream:#fbf4e4; --card:#fffaf0; --ink:#5b4636; --accent:#e58f7b; --leaf:#4f7f52; --line:#e6d8bd; }
+  :root { --cream:#fbf4e4; --card:#fffaf0; --ink:#5b4636; --accent:#b5563f; --leaf:#4f7f52; --line:#e6d8bd; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--cream); color:var(--ink); font-family:"Trebuchet MS","Segoe UI",sans-serif; line-height:1.6; }
   header { text-align:center; padding:48px 20px 24px; }
@@ -15,12 +15,17 @@
   h2 { margin:0 0 10px; font-size:22px; color:var(--leaf); }
   .video { position:relative; padding-top:56.25%; border-radius:12px; overflow:hidden; border:2px solid var(--line); background:#000; }
   .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-  ul { margin:6px 0 0; padding-left:22px; }
+  .shots { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-top:10px; }
+  figure { margin:0; }
+  figure img { width:100%; display:block; border:2px solid var(--line); border-radius:10px; image-rendering:pixelated; background:#fff; }
+  figcaption { font-size:14px; margin-top:4px; text-align:center; }
+  .diagram { width:100%; height:auto; display:block; border:2px solid var(--line); border-radius:10px; }
+  ul, ol { margin:6px 0 0; padding-left:22px; }
   li { margin-bottom:4px; }
   a { color:var(--accent); font-weight:bold; }
-  .swatch { display:inline-block; width:14px; height:14px; border-radius:4px; border:1px solid rgba(0,0,0,.2); vertical-align:-2px; margin-right:4px; }
   footer { text-align:center; font-size:13px; opacity:.65; padding-bottom:40px; }
   code { background:#f3e9d2; padding:1px 6px; border-radius:5px; }
+  .todo { background:#fff3b8; border:2px dashed #c9a400; border-radius:8px; padding:2px 8px; }
 </style>
 </head>
 <body>
@@ -31,52 +36,98 @@
 <main>
   <section>
     <h2>The game</h2>
-    <p>Wander the meadow, the woods, and the pond gathering berries and mushrooms, then head back to your cottage.
-       Be careful what you pick: some mushrooms are poisonous look-alikes
-       (<span class="swatch" style="background:#f0e1c8"></span>safe, <span class="swatch" style="background:#d6beD6"></span>poison).
-       Touch three and the level starts over.</p>
+    <p>Little Forager is a cozy top-down memory game. A recipe card shows a few items for a moment,
+       then it goes away. Walk around the meadow, find those items, and bring them back to your cottage.</p>
     <ul>
-      <li>Three levels, each one its own scene</li>
-      <li>Lives and poison mushrooms for a little challenge</li>
-      <li>Move with WASD or the arrow keys; press R to reload the level from disk</li>
+      <li>Three levels, and each level is its own scene</li>
+      <li>A recipe can ask for the same item more than once, and some items look alike, so you have to remember</li>
+      <li>A wrong or extra item costs a heart</li>
+      <li>Move with WASD or the arrow keys. Press R to reload, M to mute, N for the next level</li>
     </ul>
   </section>
 
   <section>
-    <h2>30-second progress video</h2>
+    <h2>Video</h2>
+    <p class="todo">TODO: replace this with the new 2-3 minute narrated video (change the video id in the link below).</p>
     <div class="video">
-      <iframe src="https://www.youtube.com/embed/ngL4Br4TOdM" title="Little Forager - 30-second progress video" allowfullscreen></iframe>
+      <iframe src="https://www.youtube.com/embed/ngL4Br4TOdM" title="Little Forager video" allowfullscreen></iframe>
     </div>
-    <p>Can't see the player? <a href="https://youtu.be/ngL4Br4TOdM">Watch it on YouTube</a>.
-       It shows the level editor first, then the game loading a level made in that editor.</p>
+    <p>Can't see the player? <a href="https://youtu.be/ngL4Br4TOdM">Watch it on YouTube</a>.</p>
   </section>
 
   <section>
-    <h2>What's built so far</h2>
-    <ul>
-      <li><b>Engine (D + SDL):</b> game loop, game objects, scenes and a scene manager, wall collision, and a resource manager that caches level files</li>
-      <li><b>Data-driven levels:</b> levels are JSON files loaded at run time, so new levels need no recompiling</li>
-      <li><b>Level editor:</b> a browser-based tile painter that places the player, berries, mushrooms, poison mushrooms, and the cottage, and saves the JSON the engine reads</li>
-      <li><b>Hot reload:</b> save a level from the editor, press R in the game, and see the change right away</li>
-    </ul>
+    <h2>Screenshots</h2>
+    <div class="shots">
+      <figure>
+        <img src="images/screenshot-title.png" alt="The title screen">
+        <figcaption>The title screen</figcaption>
+      </figure>
+      <figure>
+        <img src="images/screenshot-recipe.png" alt="The recipe card">
+        <figcaption>The recipe card, shown before each level</figcaption>
+      </figure>
+      <figure>
+        <img src="images/screenshot-play.png" alt="Playing a level">
+        <figcaption>Finding the items on the map</figcaption>
+      </figure>
+      <figure>
+        <img src="images/screenshot-editor.png" alt="The level editor">
+        <figcaption>The level editor</figcaption>
+      </figure>
+    </div>
+    <p class="todo">TODO: take these 4 screenshots and save them in the <code>images</code> folder with these names.</p>
   </section>
 
   <section>
-    <h2>Coming next</h2>
+    <h2>How it works</h2>
+    <p>The engine is written in D and uses SDL2 for the window, pictures, keys and sound.
+       The levels, the music and the rules are all files, so the engine does not need to be rebuilt to change them.</p>
     <ul>
-      <li>Wandering critters and a time limit</li>
-      <li>Scripted gameplay logic</li>
-      <li>Real art and animation in place of today's colored-block placeholders</li>
-      <li>Generated code documentation, an engine architecture diagram, and a post mortem</li>
+      <li><b>Level editor:</b> a web page that paints a level and saves it as JSON</li>
+      <li><b>Data-driven:</b> <code>game.json</code> lists the levels, music, sounds and rules script</li>
+      <li><b>Scripting:</b> the gameplay rules (hearts, card time, speed, pickups) are in <code>rules.d</code>. The engine compiles and loads it while the game is running, so pressing R shows a change right away</li>
+      <li><b>Resource manager:</b> each level and picture is loaded once and reused</li>
+      <li><b>Game objects:</b> the player, the items and the cottage are all game objects with a shared base class</li>
     </ul>
+    <h3>Architecture</h3>
+    <img class="diagram" src="architecture.svg" alt="Diagram of the engine: editor and game files feed the D engine, which uses SDL2">
+  </section>
+
+  <section>
+    <h2>Documentation</h2>
+    <p>The code documentation is made from the comments in the source files.
+       <a href="docs/index.html">Open the documentation</a>.</p>
+  </section>
+
+  <section>
+    <h2>Download</h2>
+    <p><a class="todo" href="#">TODO: link to the Mac download</a></p>
+    <p>It is a zip with the game and its files. Unzip it, then run the game from the unzipped folder.
+       It needs SDL2 and SDL2_mixer: <code>brew install sdl2 sdl2_mixer</code>.
+       To use the live script reload (R key) it also needs <code>ldc</code>. Without it, the game uses its built-in rules.</p>
+  </section>
+
+  <section>
+    <h2>Post mortem</h2>
+    <p class="todo">TODO: read this and change it so it sounds like you. Fill in the hours.</p>
+    <p>I made Little Forager by myself. I started with a game that had chicks and poison mushrooms, but it had too many
+       ideas and it was hard to explain. I cut it down to a memory game with one idea: remember the recipe, find the items,
+       and go home. The smaller game was also easier to build and easier to finish.</p>
+    <p>The best part was making the game data-driven. Levels, music and rules are files, so I could change them without
+       rebuilding. Loading a rules script while the game runs took the longest to get working, but it is the part I like most.
+       The level editor was useful too, because I could paint a level and see it in the game by pressing R.
+       Drawing my own art in LibreSprite made the game feel like mine.</p>
+    <p>If I did it again, I would keep the idea small from the start and make the editor earlier. I would also write down
+       which features I wanted before coding, because I spent time on things I later removed. I think the whole project took me
+       about <b>[ADD HOURS]</b> hours.</p>
   </section>
 
   <section>
     <h2>Code</h2>
-    <p>Source, build instructions, and the editor live in the
+    <p>The source, build instructions and the editor are in the
        <a href="https://github.com/Fall26BuildingGameEngines/finalproject-rafia-mb/tree/main/PSET/Engine">Engine folder on GitHub</a>.
-       To run it, install <code>ldc</code>, <code>dub</code>, and <code>sdl2</code>, then run
-       <code>dub run --compiler=ldc2</code> from <code>PSET/Engine</code>.</p>
+       To build it, install <code>ldc</code>, <code>dub</code>, <code>sdl2</code> and <code>sdl2_mixer</code>,
+       then run <code>dub run --compiler=ldc2</code> from <code>PSET/Engine</code>.</p>
   </section>
 </main>
 <footer>Rafia Mobashira &middot; Building Game Engines, Fall 2026</footer>

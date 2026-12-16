@@ -531,7 +531,11 @@ program can load while it is running.
 2. It opens the library with <code class="code">dlopen</code> and finds each rule by name with <code class="code">dlsym</code>.
 3. Pressing R in the game does this again, so an edited <code class="code">script</code> works right away.
 <br><br>
-The <code class="code">script</code> is compiled with <code class="code">-betterC</code>, so it only uses plain functions and numbers.
+The <code class="code">script</code> is compiled with <code class="code">-betterC</code>, a small mode of D without the D runtime. The
+game already has a runtime, and a second one inside the <code class="code">script</code> could clash with it. So
+the <code class="code">script</code> only uses plain functions and numbers, which is all the rules need. I did not
+use Lua because it needs another library, and ldc2 is already required for the game.
+<br><br>
 If the compiler is missing or the <code class="code">script</code> has a mistake, the error is printed and the
 old rules stay in use.
   </p>

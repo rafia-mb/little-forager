@@ -94,9 +94,15 @@
 
   <section>
     <h2>Download</h2>
-    <p>It is a zip with the game and its files. Unzip it, then run the game from the unzipped folder.
-       It needs SDL2 and SDL2_mixer: <code>brew install sdl2 sdl2_mixer</code>.
-       To use the live script reload (R key) it also needs <code>ldc</code>. Without it, the game uses its built-in rules.</p>
+    <p><a href="https://github.com/rafia-mb/little-forager/releases/download/v1.0/LittleForager-mac.zip">Download Little Forager for Mac</a>
+       (Apple Silicon, <a href="https://github.com/rafia-mb/little-forager/releases/tag/v1.0">release page</a>)</p>
+    <ol>
+      <li>Install the libraries once: <code>brew install sdl2 sdl2_mixer</code></li>
+      <li>Unzip the file, open Terminal in the unzipped folder, and run <code>./gamemaker</code></li>
+      <li>If macOS blocks it, run <code>xattr -dr com.apple.quarantine .</code> and try again</li>
+    </ol>
+    <p>To use the live script reload (R key) it also needs <code>ldc</code>. Without it, the game uses its built-in rules.
+       On Linux or an Intel Mac, build it from source (see the Code section below).</p>
   </section>
 
   <section>
@@ -111,7 +117,8 @@
     <p>The source, build instructions and the editor are in the
        <a href="https://github.com/Fall26BuildingGameEngines/finalproject-rafia-mb/tree/main/PSET/Engine">Engine folder on GitHub</a>.
        To build it, install <code>ldc</code>, <code>dub</code>, <code>sdl2</code> and <code>sdl2_mixer</code>,
-       then run <code>dub run --compiler=ldc2</code> from <code>PSET/Engine</code>.</p>
+       then run <code>dub run --compiler=ldc2</code> from <code>PSET/Engine</code>.
+       Or run <code>bash PSET/Engine/setup.sh</code> from the repository root: it installs everything and builds the game.</p>
   </section>
 </main>
 <footer>Rafia Mobashira &middot; Building Game Engines, Fall 2026</footer>

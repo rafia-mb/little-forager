@@ -72,17 +72,10 @@
   </section>
 
   <section>
-    <h2>How it works</h2>
+    <h2>Engine architecture</h2>
     <p>The engine is written in D and uses SDL2 for the window, pictures, keys and sound.
-       The levels, the music and the rules are all files, so the engine does not need to be rebuilt to change them.</p>
-    <ul>
-      <li><b>Level editor:</b> a web page that paints a level and saves it as JSON</li>
-      <li><b>Data-driven:</b> <code>game.json</code> lists the levels, music, sounds and rules script</li>
-      <li><b>Scripting:</b> the gameplay rules (hearts, card time, speed, pickups) are in <code>rules.d</code>. The engine compiles and loads it while the game is running, so pressing R shows a change right away</li>
-      <li><b>Resource manager:</b> each level and picture is loaded once and reused</li>
-      <li><b>Game objects:</b> the player, the items and the cottage are all game objects with a shared base class</li>
-    </ul>
-    <h3>Architecture</h3>
+       The levels, the music and the rules are all files, so the engine does not need to be rebuilt to change them.
+       The rules script is compiled and loaded while the game is running, so pressing R shows a change right away.</p>
     <img class="diagram" src="images/architecture.png" alt="Diagram of the engine: Scenes are made of GameObjects, the Application runs the Scenes, and SDL2 draws the game">
   </section>
 

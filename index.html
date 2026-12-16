@@ -25,7 +25,6 @@
   a { color:var(--accent); font-weight:bold; }
   footer { text-align:center; font-size:13px; opacity:.65; padding-bottom:40px; }
   code { background:#f3e9d2; padding:1px 6px; border-radius:5px; }
-  .todo { background:#fff3b8; border:2px dashed #c9a400; border-radius:8px; padding:2px 8px; }
 </style>
 </head>
 <body>
@@ -48,7 +47,6 @@
 
   <section>
     <h2>Video</h2>
-    <p class="todo">TODO: replace this with the new 2-3 minute narrated video (change the video id in the link below).</p>
     <div class="video">
       <iframe src="https://www.youtube.com/embed/ngL4Br4TOdM" title="Little Forager video" allowfullscreen></iframe>
     </div>
@@ -58,10 +56,6 @@
   <section>
     <h2>Screenshots</h2>
     <div class="shots">
-      <figure>
-        <img src="images/screenshot-title.png" alt="The title screen">
-        <figcaption>The title screen</figcaption>
-      </figure>
       <figure>
         <img src="images/screenshot-recipe.png" alt="The recipe card">
         <figcaption>The recipe card, shown before each level</figcaption>
@@ -75,7 +69,6 @@
         <figcaption>The level editor</figcaption>
       </figure>
     </div>
-    <p class="todo">TODO: take these 4 screenshots and save them in the <code>images</code> folder with these names.</p>
   </section>
 
   <section>
@@ -101,7 +94,6 @@
 
   <section>
     <h2>Download</h2>
-    <p><a class="todo" href="#">TODO: link to Mac download</a></p>
     <p>It is a zip with the game and its files. Unzip it, then run the game from the unzipped folder.
        It needs SDL2 and SDL2_mixer: <code>brew install sdl2 sdl2_mixer</code>.
        To use the live script reload (R key) it also needs <code>ldc</code>. Without it, the game uses its built-in rules.</p>
@@ -109,16 +101,9 @@
 
   <section>
     <h2>Post mortem</h2>
-    <p>I made Little Forager by myself. I started with a game that had chicks and poison mushrooms, but it had too many
-       ideas and it was hard to explain. I cut it down to a memory game with one idea: remember the recipe, find the items,
-       and go home. The smaller game was also easier to build and easier to finish.</p>
-    <p>The best part was making the game data-driven. Levels, music and rules are files, so I could change them without
-       rebuilding. Loading a rules script while the game runs took the longest to get working, but it is the part I like most.
-       The level editor was useful too, because I could paint a level and see it in the game by pressing R.
-       Drawing my own art in LibreSprite made the game feel like mine.</p>
-    <p>If I did it again, I would keep the idea small from the start and make the editor earlier. I would also write down
-       which features I wanted before coding, because I spent time on things I later removed. I think the whole project took me
-       about <b>[ADD HOURS]</b> hours.</p>
+    <p>I made Little Forager by myself. I initially started with a game involving chicks and poison mushrooms, where enemies would make it more difficult for the player to collect items across the map. However, I realized that implementing enemy chasing logic would add a lot of complexity. I decided to simplify the concept into a memory game where the player remembers a recipe, finds the items, and goes home. Looking back, I actually prefer this direction because memory games feel less common than traditional enemy-chasing games, and I think it gives Little Forager a more distinctive identity.</p>
+    <p>One of the most challenging parts of development was figuring out how to build different components from scratch. I had to create my own artwork, learn how to render fonts in SDL, and work through collision logic and scene progression. I also really enjoyed making the game data-driven. Levels, music, and rules are stored in files, allowing me to make changes without rebuilding the game. Getting runtime rule scripting to work took the longest, but it was also one of the parts I am most proud of.</p>
+    <p>If I had another eight weeks, I would focus on making the game feel more complete and dynamic. The current maps and environments are fairly simple, and most of the game is static apart from the player character. I would spend more time designing varied and complex levels, adding animations to the environment, and incorporating more sound effects to make the experience more engaging. I would also build the level editor earlier in development so I could spend more time experimenting with level design. Overall, this project taught me how much work goes into building even a relatively simple game, and I would approach my next project with a clearer development plan and more time allocated to polish.</p>
   </section>
 
   <section>

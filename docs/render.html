@@ -665,7 +665,7 @@ doesn't look like one tile repeated.
       <div class="dlang">
         <p class="para">
           <code class="code">
-            <span class="ddoc_anchor" id="drawScene"></span>void <code class="code">drawScene</code>(SDL_Renderer* <code class="code">r</code>, Scene <code class="code">s</code>, TextureManager <code class="code">textures</code>, int <code class="code">camX</code> = 0, int <code class="code">camY</code> = 0);
+            <span class="ddoc_anchor" id="drawScene"></span>void <code class="code">drawScene</code>(SDL_Renderer* <code class="code">r</code>, Scene <code class="code">s</code>, TextureManager <code class="code">textures</code>);
 
           </code>
         </p>
@@ -691,9 +691,7 @@ picture number N is the tile with number N. Objects come from
 <code class="code">Assets/images/&lt;name&gt;.bmp</code>. Pictures are scaled to the level'<code class="code">s</code> tile size, so 16x16
 art becomes 32x32 on screen.
 <br><br>
-<code class="code"><code class="code">camX</code></code> and <code class="code"><code class="code">camY</code></code> are the level position of the screen'<code class="code">s</code> top-left corner. Everything
-is drawn that far to the left and up, so the camera seems to move over the level.
-Tiles that are off screen are skipped.
+The whole level is drawn at once.
   </p>
 </div>
 

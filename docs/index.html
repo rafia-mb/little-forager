@@ -31,7 +31,7 @@
   <li><b>app</b> reads <code>Assets/game.json</code> (<b>config</b>), which lists the levels, the rules script, the music and the sounds.</li>
   <li>The <b>resource manager</b> and the <b>texture manager</b> load level files and pictures once and remember them.</li>
   <li>The <b>scene manager</b> turns each level file into a <b>scene</b> made of <b>game objects</b>.</li>
-  <li>Every frame, <b>app</b> reads the keys, updates the scene, and draws it with <b>render</b>, <b>camera</b>, <b>hud</b> and <b>screens</b>.</li>
+  <li>Every frame, <b>app</b> reads the keys, updates the scene, and draws it with <b>render</b> and <b>hud</b>.</li>
   <li>The gameplay rules come from <code>Assets/scripts/rules.d</code>, which <b>script</b> compiles and loads while the game is running.</li>
 </ol>
 </div>
@@ -59,10 +59,8 @@
 <h2>Drawing and sound</h2>
 <table>
 <tr><td><a href="render.html">render</a></td><td>Draws the tiles and objects of a scene.</td></tr>
-<tr><td><a href="camera.html">camera</a></td><td>Decides which part of a level you see and follows the player.</td></tr>
 <tr><td><a href="animation.html">animation</a></td><td>A small helper that varies the grass tiles.</td></tr>
 <tr><td><a href="hud.html">hud</a></td><td>The hearts, the recipe slots and the recipe card.</td></tr>
-<tr><td><a href="screens.html">screens</a></td><td>The title screen and the "well done" screen.</td></tr>
 <tr><td><a href="audio.html">audio</a></td><td>The music and the sound effects.</td></tr>
 </table>
 
